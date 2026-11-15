@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Call the plays in a free retro American football game against the CPU.">
+<title>American Football Arcade Lite</title><link rel="icon" href="AppIcon.png"><link rel="stylesheet" href="style.css"><script defer src="game.js"></script>
+</head><body><main>
+<header><a href="https://ckmyapps.substack.com/t/apps">CK MY APPS / WEB SPORTS</a><button id="settings">Settings</button></header>
+<section class="hero"><div><h1>AMERICAN<br>FOOTBALL</h1><p>ARCADE LITE</p></div><img src="AppIcon.png" alt="Pixel-art football under stadium lights"></section>
+<section id="setup" class="panel"><h2>Quick Match</h2><div class="teams"><label>Your team<select id="team"></select></label><label>CPU opponent<select id="opponent"></select></label></div><button class="primary" id="start">Kickoff</button><button id="help">How to Play</button></section>
+<section id="match" class="panel" hidden>
+<div class="scoreboard"><div><span id="player-name"></span><strong id="player-score"></strong></div><div id="clock"></div><div><span id="cpu-name"></span><strong id="cpu-score"></strong></div></div>
+<div class="field" role="img" id="field"><div class="numbers" aria-hidden="true"> <span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div><i id="target"></i><b id="ball"></b></div>
+<h2 id="situation"></h2><div class="actions" id="plays">
+<button data-play="run"></button><button data-play="short"></button><button data-play="deep"></button><button data-play="punt">Punt</button><button data-play="kick">Field Goal</button>
+</div>
+<p id="result" aria-live="polite"></p>
+<div id="finish" hidden><button class="primary" id="again">Play Again</button><a class="button" href="https://ckmyapps.itch.io/american-football-arcade" target="_blank" rel="noopener">Full Mac Game on itch.io</a></div>
+</section>
+<dialog id="settings-panel"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Settings</h2><button id="music" aria-pressed="true">Music On</button><p><a class="button" href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener">Donate</a></p><h3>Credits</h3><p>Created by Christos A. Kazantzoglou</p><a href="https://ckmyapps.substack.com/">CK My Apps</a></dialog>
+<dialog id="help-panel"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>How to Play</h2><p>Play four one-minute quarters. The clock advances with each play.</p><p>On offense you have four downs to gain ten yards. Run, pass, punt to move the opponent back, or try a field goal. On defense, choose the play you think the CPU will call.</p><p>A touchdown earns six plus a possible extra point. Field goals earn three and safeties earn two. If tied after four quarters, the next score wins.</p></dialog>
+<audio id="track" src="Kickoff_8bit.wav" loop preload="none"></audio>
+</main></body></html>
