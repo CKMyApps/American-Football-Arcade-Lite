@@ -50,6 +50,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Call the plays in a free retro American football game against the CPU.">
 <title>American Football Arcade Lite</title><link rel="icon" href="AppIcon.png"><link rel="stylesheet" href="style.css"><script defer src="game.js"></script>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0a140f">
+<link rel="apple-touch-icon" href="./pwa-icon-180.png">
 </head><body><main>
 <header><span class="brand">CK MY APPS</span><button id="settings">Settings</button></header>
 <section class="hero"><div><h1>AMERICAN<br>FOOTBALL</h1><p>ARCADE LITE</p></div><img src="AppIcon.png" alt="Pixel-art football under stadium lights"></section>
@@ -69,4 +72,14 @@
 </main><!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9d9104cbb1cb4f1a93ffa1e0dade2a8f"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script>
+/* CK My Apps — site-scoped progressive web app registration */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(() => {
+      // The standard web app remains available if installation is unsupported.
+    });
+  });
+}
+</script>
 </body></html>
